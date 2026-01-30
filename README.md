@@ -1,3 +1,17 @@
+
+# Despliegue en Vercel + Supabase
+
+1. Sube tu proyecto a un repositorio (GitHub recomendado).
+2. Ve a https://vercel.com/import y conecta tu repositorio.
+3. En "Environment Variables" agrega:
+	- `NEXT_PUBLIC_SUPABASE_URL` (de tu proyecto Supabase)
+	- `NEXT_PUBLIC_SUPABASE_ANON_KEY` (de tu proyecto Supabase)
+4. Haz deploy y tu app estará en línea.
+
+**No subas el archivo `.env.local` al repositorio** (está en .gitignore por defecto).
+
+---
+
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
 ## Getting Started
