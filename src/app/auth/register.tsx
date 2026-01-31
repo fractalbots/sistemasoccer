@@ -1,9 +1,11 @@
-// src/app/auth/register.tsx
+
+
+// src/app/auth/register/page.tsx
 'use client';
 import { useState } from 'react';
 import { supabase } from '../../lib/supabaseClient';
 
-export default function Register({ isAdmin = false }: { isAdmin?: boolean }) {
+export default function RegisterPage() {
   const [nombre, setNombre] = useState('');
   const [apellido, setApellido] = useState('');
   const [email, setEmail] = useState('');
@@ -15,17 +17,15 @@ export default function Register({ isAdmin = false }: { isAdmin?: boolean }) {
     e.preventDefault();
     setError('');
     setSuccess('');
-    let userEmail = email;
-    if (isAdmin) {
-      userEmail = `${nombre[0]}${apellido}@fln.com`.toLowerCase();
-    }
+    
     const { error } = await supabase.auth.signUp({
-      email: userEmail,
+      email,
       password,
       options: {
-        data: { nombre, apellido, rol: isAdmin ? 'admin' : 'user' }
+        data: { nombre, apellido, rol: 'user' }
       }
     });
+    
     if (error) {
       setError(error.message);
     } else {
@@ -53,16 +53,14 @@ export default function Register({ isAdmin = false }: { isAdmin?: boolean }) {
           className="w-full p-2 mb-4 border rounded"
           required
         />
-        {!isAdmin && (
-          <input
-            type="email"
-            placeholder="Correo electrónico"
-            value={email}
-            onChange={e => setEmail(e.target.value)}
-            className="w-full p-2 mb-4 border rounded"
-            required
-          />
-        )}
+        <input
+          type="email"
+          placeholder="Correo electrónico"
+          value={email}
+          onChange={e => setEmail(e.target.value)}
+          className="w-full p-2 mb-4 border rounded"
+          required
+        />
         <input
           type="password"
           placeholder="Contraseña"
@@ -73,7 +71,9 @@ export default function Register({ isAdmin = false }: { isAdmin?: boolean }) {
         />
         {error && <div className="text-red-500 mb-2">{error}</div>}
         {success && <div className="text-green-600 mb-2">{success}</div>}
-        <button type="submit" className="w-full bg-green-600 text-white p-2 rounded hover:bg-green-700">Registrar</button>
+        <button type="submit" className="w-full bg-green-600 text-white p-2 rounded hover:bg-green-700">
+          Registrar
+        </button>
       </form>
     </div>
   );
